@@ -1,5 +1,8 @@
 #include "button_api.h"
 
+#include <cstdio>
+#include <cstdlib>
+
 #include "gpio_pin.h"
 #include "switch_button.h"
 
@@ -24,6 +27,17 @@ namespace
         delete gPin;
         gPin = nullptr;
     }
+
+    /*
+     * Программная ошибка: API вызван до init(). Такого билда быть не должно,
+     * поэтому не возвращаем «ошибку», а останавливаем прошивку.
+     */
+    [[noreturn]] void fatalNotInitialized(const char *function)
+    {
+        std::printf("[BUTTON] FATAL: %s() called before buttonAPI::init()\n", function);
+        std::fflush(stdout);
+        std::abort();
+    }
 } // namespace
 
 namespace buttonAPI
@@ -47,6 +61,11 @@ ButtonInitResult init(int gpio, bool invert)
 
 InputEvent event()
 {
-    return (gButton != nullptr) ? gButton->event() : InputEvent::NoEventErr;
+    if (gButton == nullptr)
+    {
+        fatalNotInitialized("buttonAPI::event");
+    }
+
+    return gButton->event();
 }
 } // namespace buttonAPI
