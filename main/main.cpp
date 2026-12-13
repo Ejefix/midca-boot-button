@@ -12,36 +12,36 @@ extern "C" void app_main(void)
 {
     if (button::init() != ButtonInitResult::Ok)
     {
-        std::printf("[BTN] кнопка не инициализировалась\n");
+        std::printf("[BUTTON] кнопка не инициализировалась\n");
         return;
     }
 
-    std::printf("[BTN] кнопка BOOT готова (gpio = %d)\n", button::kGpioDefault);
+    std::printf("[BUTTON] кнопка BOOT готова (gpio = %d)\n", button::kGpioDefault);
 
     for (;;)
     {
         switch (button::event())
         {
         case InputEvent::OneClick:
-            std::printf("[BTN] 1 клик\n");
+            std::printf("[BUTTON] 1 клик\n");
             break;
         case InputEvent::TwoClicks:
-            std::printf("[BTN] 2 клика\n");
+            std::printf("[BUTTON] 2 клика\n");
             break;
         case InputEvent::ThreeClicks:
-            std::printf("[BTN] 3 клика\n");
+            std::printf("[BUTTON] 3 клика\n");
             break;
         case InputEvent::FourClicks:
-            std::printf("[BTN] 4 клика\n");
+            std::printf("[BUTTON] 4 клика\n");
             break;
         case InputEvent::FiveClicks:
-            std::printf("[BTN] 5 кликов\n");
+            std::printf("[BUTTON] 5 кликов\n");
             break;
         case InputEvent::LongPress:
-            std::printf("[BTN] долгое удержание\n");
+            std::printf("[BUTTON] долгое удержание\n");
             break;
         case InputEvent::NoEventErr:
-            std::printf("[BTN] ошибка пина\n");
+            std::printf("[BUTTON] ошибка пина\n");
             break;
         case InputEvent::NoEvent:
             break;
