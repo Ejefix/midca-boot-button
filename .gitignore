@@ -17,3 +17,6 @@ sdkconfig.bak-*
 sdkconfig.defaults.bak-*
 *.bak-*
 *.log
+
+# Ключи производителя: в git не кладём (если проект начнёт их использовать).
+certs/
