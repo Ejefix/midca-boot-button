@@ -16,7 +16,8 @@ extern "C" void app_main(void)
         return;
     }
 
-    std::printf("[BUTTON] кнопка BOOT готова (gpio = %d)\n", button::kGpioDefault);
+    std::printf("[BUTTON] ready on core %d (gpio = %d)\n",
+                static_cast<int>(xPortGetCoreID()), button::kGpioDefault);
 
     for (;;)
     {
