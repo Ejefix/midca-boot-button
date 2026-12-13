@@ -14,24 +14,25 @@ namespace
 
 namespace button
 {
-    bool init(int gpio, bool invert)
+    ButtonInitResult init(int gpio, bool invert)
     {
         if (gButton != nullptr)
         {
-            return true; // уже инициализирована
+            return ButtonInitResult::Ok; // already initialized
         }
 
         static EspGpioPin pin{gpio, invert};
 
-        if (pin.mode(PinMode::InputPullup) != ButtonInitResult::Ok)
+        const ButtonInitResult mode = pin.mode(PinMode::InputPullup);
+        if (mode != ButtonInitResult::Ok)
         {
-            return false;
+            return mode;
         }
 
         static SwitchButton btn{&pin};
         gButton = &btn;
 
-        return true;
+        return ButtonInitResult::Ok;
     }
 
     InputEvent event()

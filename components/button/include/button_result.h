@@ -12,3 +12,13 @@ enum class ButtonInitResult : uint8_t
     PinConfigFailed // не удалось настроить пин
 };
 
+/* Error text for logs. */
+inline const char *buttonInitResultText(ButtonInitResult result)
+{
+    switch (result)
+    {
+    case ButtonInitResult::Ok:              return "Ok";
+    case ButtonInitResult::PinConfigFailed: return "PinConfigFailed";
+    default: return "Unknown";
+    }
+}

@@ -10,7 +10,7 @@
  */
 extern "C" void app_main(void)
 {
-    if (!button::init())
+    if (button::init() != ButtonInitResult::Ok)
     {
         std::printf("[BTN] кнопка не инициализировалась\n");
         return;

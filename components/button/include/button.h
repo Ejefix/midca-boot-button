@@ -16,7 +16,7 @@ namespace button
     constexpr int kGpioDefault = kBootButtonGpio;
 
     /* Поднять кнопку на пине gpio (активный уровень низкий при invert=true). */
-    bool init(int gpio = kGpioDefault, bool invert = true);
+    ButtonInitResult init(int gpio = kGpioDefault, bool invert = true);
 
     /* Опросить кнопку: клики, удержание или «нет события». */
     InputEvent event();
