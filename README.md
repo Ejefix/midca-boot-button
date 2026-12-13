@@ -1,0 +1,68 @@
+# BUTTON — BOOT button with clicks and long press
+
+**English** | [Русский](README.ru.md)
+
+A standalone ESP-IDF (ESP32-S3) project with a reusable `button` component:
+the BOOT button (GPIO0, active low) with debounce, 1..5 click sequences and a
+long press.
+
+## Features
+
+- `button::init(gpio, invert)` — configure the pin (input pull-up).
+- `button::event()` — one state-machine step; returns an `InputEvent`.
+- Events: `NoEvent`, `NoEventErr`, `OneClick`..`FiveClicks`, `LongPress`.
+- Debounce: 3 consecutive confirmations before the level is accepted.
+- Per-component `ButtonInitResult` errors.
+
+## Layout
+
+```
+BUTTON/
+├── CMakeLists.txt                  project (ESP-IDF)
+├── components/button/
+│   ├── include/
+│   │   ├── button.h                C++ facade (namespace button)
+│   │   ├── button_result.h         ButtonInitResult
+│   │   ├── switch_button.h         InputEvent + SwitchButton
+│   │   ├── gpio_pin.h              IGpioPin + EspGpioPin
+│   │   └── boot_button_config.h    pins and timings
+│   ├── src/
+│   └── CMakeLists.txt
+├── main/                           demo: prints events
+└── sdkconfig.defaults
+```
+
+## API
+
+```cpp
+namespace button
+{
+    constexpr int kGpioDefault = 0;   // BOOT on DevKitC-S3
+
+    bool init(int gpio = kGpioDefault, bool invert = true);
+    InputEvent event();
+}
+```
+
+## Config (`boot_button_config.h`)
+
+```cpp
+constexpr int      kBootButtonGpio     = 0;
+constexpr uint32_t kBootClickMaxMs     = 500;    // press shorter than this is a click
+constexpr uint32_t kBootClickWindowMs  = 400;    // wait for the next click
+constexpr uint8_t  kBootClickCount     = 5;      // max clicks in a series
+constexpr uint32_t kBootHoldMs         = 15000;  // long press threshold
+constexpr uint32_t kBootPollMs         = 10;     // poll period
+```
+
+## Build
+
+```powershell
+idf.py set-target esp32s3
+idf.py build
+idf.py -p COMx flash monitor
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

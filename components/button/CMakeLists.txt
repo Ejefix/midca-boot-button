@@ -1,0 +1,12 @@
+idf_component_register(
+    SRCS
+        "src/button.cpp"
+        "src/gpio_pin.cpp"
+        "src/switch_button.cpp"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        esp_driver_gpio
+        esp_timer
+        freertos
+)

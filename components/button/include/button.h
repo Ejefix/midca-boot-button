@@ -1,0 +1,23 @@
+#pragma once
+#include <cstdint>
+
+#include "switch_button.h"
+#include "boot_button_config.h"
+
+/*
+ * button — публичный C++-фасад компонента кнопки (BOOT, GPIO0).
+ *
+ * Внутри — EspGpioPin (GPIO + антидребезг) и SwitchButton (автомат кликов).
+ * Потребитель инициализирует кнопку на нужном пине и опрашивает event().
+ */
+namespace button
+{
+    /* GPIO кнопки по умолчанию (BOOT на DevKitC-S3 — GPIO0). */
+    constexpr int kGpioDefault = kBootButtonGpio;
+
+    /* Поднять кнопку на пине gpio (активный уровень низкий при invert=true). */
+    bool init(int gpio = kGpioDefault, bool invert = true);
+
+    /* Опросить кнопку: клики, удержание или «нет события». */
+    InputEvent event();
+} // namespace button
