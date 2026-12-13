@@ -2,6 +2,8 @@
 
 **English** | [Русский](README.ru.md)
 
+Part of the [MIDCA](https://midca.by/en/) project — open components of the MIDCA control system.
+
 A standalone ESP-IDF (ESP32-S3) project with a reusable `button` component:
 the BOOT button (GPIO0, active low) with debounce, 1..5 click sequences and a
 long press.
