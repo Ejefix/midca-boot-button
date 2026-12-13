@@ -1,4 +1,4 @@
-#include "button.h"
+#include "button_api.h"
 
 #include <cstdio>
 
@@ -10,18 +10,18 @@
  */
 extern "C" void app_main(void)
 {
-    if (button::init() != ButtonInitResult::Ok)
+    if (buttonAPI::init() != ButtonInitResult::Ok)
     {
         std::printf("[BUTTON] кнопка не инициализировалась\n");
         return;
     }
 
     std::printf("[BUTTON] ready on core %d (gpio = %d)\n",
-                static_cast<int>(xPortGetCoreID()), button::kGpioDefault);
+                static_cast<int>(xPortGetCoreID()), buttonAPI::kGpioDefault);
 
     for (;;)
     {
-        switch (button::event())
+        switch (buttonAPI::event())
         {
         case InputEvent::OneClick:
             std::printf("[BUTTON] 1 клик\n");

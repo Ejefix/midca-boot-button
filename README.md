@@ -10,8 +10,8 @@ long press.
 
 ## Features
 
-- `button::init(gpio, invert)` — configure the pin (input pull-up).
-- `button::event()` — one state-machine step; returns an `InputEvent`.
+- `buttonAPI::init(gpio, invert)` — configure the pin (input pull-up).
+- `buttonAPI::event()` — one state-machine step; returns an `InputEvent`.
 - Events: `NoEvent`, `NoEventErr`, `OneClick`..`FiveClicks`, `LongPress`.
 - Debounce: 3 consecutive confirmations before the level is accepted.
 - Per-component `ButtonInitResult` errors.
@@ -23,7 +23,7 @@ BUTTON/
 ├── CMakeLists.txt                  project (ESP-IDF)
 ├── components/button/
 │   ├── include/
-│   │   ├── button.h                C++ facade (namespace button)
+│   │   ├── button.h                C++ facade (namespace buttonAPI)
 │   │   ├── button_result.h         ButtonInitResult
 │   │   ├── switch_button.h         InputEvent + SwitchButton
 │   │   ├── gpio_pin.h              IGpioPin + EspGpioPin
@@ -37,7 +37,7 @@ BUTTON/
 ## API
 
 ```cpp
-namespace button
+namespace buttonAPI
 {
     constexpr int kGpioDefault = 0;   // BOOT on DevKitC-S3
 

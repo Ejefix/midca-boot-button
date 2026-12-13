@@ -10,7 +10,7 @@
  * Внутри — EspGpioPin (GPIO + антидребезг) и SwitchButton (автомат кликов).
  * Потребитель инициализирует кнопку на нужном пине и опрашивает event().
  */
-namespace button
+namespace buttonAPI
 {
     /* GPIO кнопки по умолчанию (BOOT на DevKitC-S3 — GPIO0). */
     constexpr int kGpioDefault = kBootButtonGpio;
@@ -20,4 +20,4 @@ namespace button
 
     /* Опросить кнопку: клики, удержание или «нет события». */
     InputEvent event();
-} // namespace button
+} // namespace buttonAPI

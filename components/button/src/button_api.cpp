@@ -1,10 +1,10 @@
-#include "button.h"
+#include "button_api.h"
 
 #include "gpio_pin.h"
 #include "switch_button.h"
 
 /*
- * Мост между C++-фасадом (namespace button) и классами EspGpioPin/SwitchButton.
+ * Мост между C++-фасадом (namespace buttonAPI) и классами EspGpioPin/SwitchButton.
  */
 
 namespace
@@ -12,7 +12,7 @@ namespace
     SwitchButton *gButton = nullptr;
 } // namespace
 
-namespace button
+namespace buttonAPI
 {
     ButtonInitResult init(int gpio, bool invert)
     {
@@ -39,4 +39,4 @@ namespace button
     {
         return (gButton != nullptr) ? gButton->event() : InputEvent::NoEventErr;
     }
-} // namespace button
+} // namespace buttonAPI

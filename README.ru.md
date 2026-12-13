@@ -10,8 +10,8 @@
 
 ## Возможности
 
-- `button::init(gpio, invert)` — настроить пин (вход с подтяжкой).
-- `button::event()` — один проход автомата; возвращает `InputEvent`.
+- `buttonAPI::init(gpio, invert)` — настроить пин (вход с подтяжкой).
+- `buttonAPI::event()` — один проход автомата; возвращает `InputEvent`.
 - События: `NoEvent`, `NoEventErr`, `OneClick`..`FiveClicks`, `LongPress`.
 - Антидребезг: 3 подряд идущих подтверждения перед приёмом уровня.
 - Свои ошибки `ButtonInitResult`.
@@ -23,7 +23,7 @@ BUTTON/
 ├── CMakeLists.txt                  проект (ESP-IDF)
 ├── components/button/
 │   ├── include/
-│   │   ├── button.h                C++-фасад (namespace button)
+│   │   ├── button.h                C++-фасад (namespace buttonAPI)
 │   │   ├── button_result.h         ButtonInitResult
 │   │   ├── switch_button.h         InputEvent + SwitchButton
 │   │   ├── gpio_pin.h              IGpioPin + EspGpioPin
@@ -37,7 +37,7 @@ BUTTON/
 ## API
 
 ```cpp
-namespace button
+namespace buttonAPI
 {
     constexpr int kGpioDefault = 0;   // BOOT на DevKitC-S3
 
