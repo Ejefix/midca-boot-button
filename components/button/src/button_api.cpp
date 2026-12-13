@@ -5,38 +5,48 @@
 
 /*
  * Мост между C++-фасадом (namespace buttonAPI) и классами EspGpioPin/SwitchButton.
+ *
+ * Объекты создаются в init() и удаляются при повторном init()/остановке —
+ * ровно как ledAPI и espnowAPI. Наружу классы не видны.
  */
 
 namespace
 {
+    EspGpioPin *gPin = nullptr;
     SwitchButton *gButton = nullptr;
+
+    /* Освободить объекты в правильном порядке: кнопка ссылается на пин. */
+    void release()
+    {
+        delete gButton;
+        gButton = nullptr;
+
+        delete gPin;
+        gPin = nullptr;
+    }
 } // namespace
 
 namespace buttonAPI
 {
-    ButtonInitResult init(int gpio, bool invert)
+ButtonInitResult init(int gpio, bool invert)
+{
+    release(); // повторный init() пересоздаёт объекты
+
+    gPin = new EspGpioPin{gpio, invert};
+
+    const ButtonInitResult mode = gPin->mode(PinMode::InputPullup);
+    if (mode != ButtonInitResult::Ok)
     {
-        if (gButton != nullptr)
-        {
-            return ButtonInitResult::Ok; // already initialized
-        }
-
-        static EspGpioPin pin{gpio, invert};
-
-        const ButtonInitResult mode = pin.mode(PinMode::InputPullup);
-        if (mode != ButtonInitResult::Ok)
-        {
-            return mode;
-        }
-
-        static SwitchButton btn{&pin};
-        gButton = &btn;
-
-        return ButtonInitResult::Ok;
+        release();
+        return mode;
     }
 
-    InputEvent event()
-    {
-        return (gButton != nullptr) ? gButton->event() : InputEvent::NoEventErr;
-    }
+    gButton = new SwitchButton{gPin};
+    return ButtonInitResult::Ok;
+}
+
+InputEvent event()
+{
+    return (gButton != nullptr) ? gButton->event() : InputEvent::NoEventErr;
+}
 } // namespace buttonAPI
