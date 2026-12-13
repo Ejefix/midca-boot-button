@@ -41,7 +41,7 @@ namespace button
 {
     constexpr int kGpioDefault = 0;   // BOOT on DevKitC-S3
 
-    bool init(int gpio = kGpioDefault, bool invert = true);
+    ButtonInitResult init(int gpio = kGpioDefault, bool invert = true);
     InputEvent event();
 }
 ```
