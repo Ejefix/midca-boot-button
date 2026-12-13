@@ -1,6 +1,7 @@
 idf_component_register(
     SRCS
         "src/button.cpp"
+        "src/button_result.cpp"
         "src/gpio_pin.cpp"
         "src/switch_button.cpp"
     INCLUDE_DIRS

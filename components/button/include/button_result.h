@@ -13,12 +13,4 @@ enum class ButtonInitResult : uint8_t
 };
 
 /* Error text for logs. */
-inline const char *buttonInitResultText(ButtonInitResult result)
-{
-    switch (result)
-    {
-    case ButtonInitResult::Ok:              return "Ok";
-    case ButtonInitResult::PinConfigFailed: return "PinConfigFailed";
-    default: return "Unknown";
-    }
-}
+const char *buttonInitResultText(ButtonInitResult result);
