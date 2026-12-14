@@ -17,7 +17,7 @@ enum class InputEvent : uint8_t
     ThreeClicks, // три клика
     FourClicks,  // четыре клика
     FiveClicks,  // пять кликов
-    LongPress    // удержание свыше kBootHoldMs
+    LongPress    // удержание свыше mBootHoldMs
 };
 
 /*
@@ -28,8 +28,8 @@ enum class InputEvent : uint8_t
  * Обязанности:
  *  - опрашивать пин и вести автомат состояний кнопки;
  *  - распознавать одиночный клик, 2, 3, 4 и 5 кликов (ожидание следующего
- *    клика — kBootClickWindowMs);
- *  - распознавать удержание свыше kBootHoldMs;
+ *    клика — mBootClickWindowMs);
+ *  - распознавать удержание свыше mBootHoldMs;
  *  - отдавать события через event(); ничего не печатать, задач не создавать
  *    и светодиодом не управлять.
  */
@@ -44,7 +44,7 @@ public:
      * Что делает: читает пин и прогоняет автомат состояний.
      * Вызывается снаружи с нужным темпом опроса.
      * Результат: NoEvent в промежуточных состояниях; OneClick…FiveClicks
-     * когда серия кликов завершена; LongPress при удержании свыше kBootHoldMs;
+     * когда серия кликов завершена; LongPress при удержании свыше mBootHoldMs;
      * NoEventErr если пин не задан.
      */
     InputEvent event();
@@ -54,7 +54,7 @@ private:
     {
         Idle,          // кнопка отпущена, серии нет
         Pressed,       // кнопка нажата, идёт отсчёт удержания
-        WaitNextClick  // клик отпущен, ждём следующий в окне kBootClickWindowMs
+        WaitNextClick  // клик отпущен, ждём следующий в окне mBootClickWindowMs
     };
 
     IGpioPin *gpio;           // пин входа; nullptr — событий не будет

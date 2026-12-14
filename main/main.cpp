@@ -17,7 +17,7 @@ extern "C" void app_main(void)
     }
 
     std::printf("[BUTTON] ready on core %d (gpio = %d)\n",
-                static_cast<int>(xPortGetCoreID()), buttonAPI::kGpioDefault);
+                static_cast<int>(xPortGetCoreID()), buttonAPI::mGpioDefault);
 
     for (;;)
     {
@@ -48,6 +48,6 @@ extern "C" void app_main(void)
             break;
         }
 
-        vTaskDelay(pdMS_TO_TICKS(kBootPollMs));
+        vTaskDelay(pdMS_TO_TICKS(mBootPollMs));
     }
 }

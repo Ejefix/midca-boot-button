@@ -39,9 +39,9 @@ BUTTON/
 ```cpp
 namespace buttonAPI
 {
-    constexpr int kGpioDefault = 0;   // BOOT на DevKitC-S3
+    constexpr int mGpioDefault = 0;   // BOOT на DevKitC-S3
 
-    ButtonInitResult init(int gpio = kGpioDefault, bool invert = true);
+    ButtonInitResult init(int gpio = mGpioDefault, bool invert = true);
     InputEvent event();
 }
 ```
@@ -49,12 +49,12 @@ namespace buttonAPI
 ## Конфиг (`boot_button_config.h`)
 
 ```cpp
-constexpr int      kBootButtonGpio     = 0;
-constexpr uint32_t kBootClickMaxMs     = 500;    // нажатие короче — клик
-constexpr uint32_t kBootClickWindowMs  = 400;    // ожидание следующего клика
-constexpr uint8_t  kBootClickCount     = 5;      // максимум кликов в серии
-constexpr uint32_t kBootHoldMs         = 15000;  // порог удержания
-constexpr uint32_t kBootPollMs         = 10;     // период опроса
+constexpr int      mBootButtonGpio     = 0;
+constexpr uint32_t mBootClickMaxMs     = 500;    // нажатие короче — клик
+constexpr uint32_t mBootClickWindowMs  = 400;    // ожидание следующего клика
+constexpr uint8_t  mBootClickCount     = 5;      // максимум кликов в серии
+constexpr uint32_t mBootHoldMs         = 15000;  // порог удержания
+constexpr uint32_t mBootPollMs         = 10;     // период опроса
 ```
 
 ## Сборка

@@ -16,10 +16,10 @@
 namespace buttonAPI
 {
     /* GPIO кнопки по умолчанию (BOOT на DevKitC-S3 — GPIO0). */
-    constexpr int kGpioDefault = kBootButtonGpio;
+    constexpr int mGpioDefault = mBootButtonGpio;
 
     /* Поднять кнопку на пине gpio (активный уровень низкий при invert=true). */
-    ButtonInitResult init(int gpio = kGpioDefault, bool invert = true);
+    ButtonInitResult init(int gpio = mGpioDefault, bool invert = true);
 
     /* Опросить кнопку: клики, удержание или «нет события». */
     InputEvent event();

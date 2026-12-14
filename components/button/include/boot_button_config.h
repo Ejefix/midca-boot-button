@@ -15,19 +15,19 @@
 // ============================================================================
 
 // Пин кнопки BOOT (на DevKitC-S3 — GPIO0).
-inline constexpr int kBootButtonGpio = 0;
+inline constexpr int mBootButtonGpio = 0;
 
 // Нажатие короче этого — клик, мс.
-inline constexpr uint32_t kBootClickMaxMs = 500;
+inline constexpr uint32_t mBootClickMaxMs = 500;
 
 // Ожидание следующего клика в серии, мс.
-inline constexpr uint32_t kBootClickWindowMs = 400;
+inline constexpr uint32_t mBootClickWindowMs = 400;
 
 // Максимум кликов в серии (5-й клик отдаётся сразу).
-inline constexpr uint8_t kBootClickCount = 5;
+inline constexpr uint8_t mBootClickCount = 5;
 
 // Удержание свыше этого порога — событие LongPress, мс.
-inline constexpr uint32_t kBootHoldMs = 15000;
+inline constexpr uint32_t mBootHoldMs = 15000;
 
 // Период опроса кнопки в задаче (решает вызывающий код).
-inline constexpr uint32_t kBootPollMs = 10;
+inline constexpr uint32_t mBootPollMs = 10;

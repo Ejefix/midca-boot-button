@@ -34,7 +34,7 @@ InputEvent SwitchButton::event()
             const uint32_t elapsed = now - pressMs;
 
             // Удержание свыше порога — одно событие на нажатие.
-            if (!longPressSent && elapsed >= kBootHoldMs)
+            if (!longPressSent && elapsed >= mBootHoldMs)
             {
                 longPressSent = true;
                 return InputEvent::LongPress;
@@ -43,7 +43,7 @@ InputEvent SwitchButton::event()
         }
 
         // Отпускание.
-        if (longPressSent || (now - pressMs) > kBootClickMaxMs)
+        if (longPressSent || (now - pressMs) > mBootClickMaxMs)
         {
             // Это было удержание, а не клик: серию обнуляем.
             clickCount = 0;
@@ -52,7 +52,7 @@ InputEvent SwitchButton::event()
         }
 
         // Короткий клик: начинаем или продолжаем серию.
-        if (clickCount == 0 || (now - clickMs) > kBootClickWindowMs)
+        if (clickCount == 0 || (now - clickMs) > mBootClickWindowMs)
         {
             clickCount = 1;
         }
@@ -63,7 +63,7 @@ InputEvent SwitchButton::event()
         clickMs = now;
 
         // Набрали максимум — отдаём сразу, серия завершена.
-        if (clickCount >= kBootClickCount)
+        if (clickCount >= mBootClickCount)
         {
             clickCount = 0;
             state = State::Idle;
@@ -84,7 +84,7 @@ InputEvent SwitchButton::event()
         }
 
         // Окно ожидания истекло — отдаём набранное число кликов.
-        if ((now - clickMs) > kBootClickWindowMs)
+        if ((now - clickMs) > mBootClickWindowMs)
         {
             const uint8_t clicks = clickCount;
             clickCount = 0;
